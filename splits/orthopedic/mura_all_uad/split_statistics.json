@@ -1,0 +1,307 @@
+{
+  "train": {
+    "normal": {
+      "patients": 7272,
+      "studies": 8280,
+      "images": 21935
+    },
+    "abnormal": {
+      "patients": 0,
+      "studies": 0,
+      "images": 0
+    }
+  },
+  "test": {
+    "normal": {
+      "patients": 493,
+      "studies": 661,
+      "images": 1667
+    },
+    "abnormal": {
+      "patients": 457,
+      "studies": 538,
+      "images": 1530
+    }
+  },
+  "by_body_part": {
+    "XR_ELBOW": {
+      "train": {
+        "normal": {
+          "patients": 1070,
+          "studies": 1094,
+          "images": 2925
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 2925
+      },
+      "test": {
+        "normal": {
+          "patients": 90,
+          "studies": 92,
+          "images": 235
+        },
+        "abnormal": {
+          "patients": 65,
+          "studies": 66,
+          "images": 230
+        },
+        "total_images": 465
+      }
+    },
+    "XR_FINGER": {
+      "train": {
+        "normal": {
+          "patients": 1240,
+          "studies": 1280,
+          "images": 3138
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 3138
+      },
+      "test": {
+        "normal": {
+          "patients": 87,
+          "studies": 92,
+          "images": 214
+        },
+        "abnormal": {
+          "patients": 83,
+          "studies": 83,
+          "images": 247
+        },
+        "total_images": 461
+      }
+    },
+    "XR_FOREARM": {
+      "train": {
+        "normal": {
+          "patients": 586,
+          "studies": 590,
+          "images": 1164
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 1164
+      },
+      "test": {
+        "normal": {
+          "patients": 68,
+          "studies": 69,
+          "images": 150
+        },
+        "abnormal": {
+          "patients": 63,
+          "studies": 64,
+          "images": 151
+        },
+        "total_images": 301
+      }
+    },
+    "XR_HAND": {
+      "train": {
+        "normal": {
+          "patients": 1454,
+          "studies": 1497,
+          "images": 4059
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 4059
+      },
+      "test": {
+        "normal": {
+          "patients": 96,
+          "studies": 101,
+          "images": 271
+        },
+        "abnormal": {
+          "patients": 66,
+          "studies": 66,
+          "images": 189
+        },
+        "total_images": 460
+      }
+    },
+    "XR_HUMERUS": {
+      "train": {
+        "normal": {
+          "patients": 319,
+          "studies": 321,
+          "images": 673
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 673
+      },
+      "test": {
+        "normal": {
+          "patients": 66,
+          "studies": 68,
+          "images": 148
+        },
+        "abnormal": {
+          "patients": 66,
+          "studies": 67,
+          "images": 140
+        },
+        "total_images": 288
+      }
+    },
+    "XR_SHOULDER": {
+      "train": {
+        "normal": {
+          "patients": 1330,
+          "studies": 1364,
+          "images": 4211
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 4211
+      },
+      "test": {
+        "normal": {
+          "patients": 97,
+          "studies": 99,
+          "images": 285
+        },
+        "abnormal": {
+          "patients": 89,
+          "studies": 95,
+          "images": 278
+        },
+        "total_images": 563
+      }
+    },
+    "XR_WRIST": {
+      "train": {
+        "normal": {
+          "patients": 2056,
+          "studies": 2134,
+          "images": 5765
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 5765
+      },
+      "test": {
+        "normal": {
+          "patients": 127,
+          "studies": 140,
+          "images": 364
+        },
+        "abnormal": {
+          "patients": 94,
+          "studies": 97,
+          "images": 295
+        },
+        "total_images": 659
+      }
+    }
+  },
+  "by_pathology_type": {},
+  "views_per_study": {
+    "train": {
+      "study_count": 8280,
+      "frequency": {
+        "1": 828,
+        "2": 2412,
+        "3": 3998,
+        "4": 951,
+        "5": 72,
+        "6": 12,
+        "7": 6,
+        "11": 1
+      },
+      "min": 1,
+      "max": 11,
+      "mean": 2.649154589371981,
+      "median": 3.0
+    },
+    "test": {
+      "study_count": 1199,
+      "frequency": {
+        "1": 101,
+        "2": 412,
+        "3": 517,
+        "4": 135,
+        "5": 30,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "10": 1
+      },
+      "min": 1,
+      "max": 10,
+      "mean": 2.666388657214345,
+      "median": 3
+    }
+  },
+  "excluded": {
+    "official_train_abnormal_images_ignored": 14873,
+    "unlisted_appledouble_files_ignored": 4
+  },
+  "missing_files": 0,
+  "duplicate_paths": 0,
+  "patient_overlap": 0,
+  "study_overlap": 0,
+  "image_id_overlap": 0,
+  "train_abnormal": 0,
+  "conflicting_raw_signals": {},
+  "source_pool": {
+    "train_images": 36808,
+    "test_images": 3197,
+    "train_studies": 13457,
+    "test_studies": 1199,
+    "train_patients": 11184,
+    "test_patients": 783
+  },
+  "source_files": [
+    {
+      "path": "train_image_paths.csv",
+      "kind": "file",
+      "sha256": "cf71ce1289fc27c97b150008649e65046ec464de15d2d2776cdcbe8c05d3b061",
+      "size_bytes": 2423416
+    },
+    {
+      "path": "valid_image_paths.csv",
+      "kind": "file",
+      "sha256": "3b78d671e73d6abc4c68961d296db270d277bc7f5f71f4f07977a36fc43fd2bc",
+      "size_bytes": 210674
+    },
+    {
+      "path": "train_labeled_studies.csv",
+      "kind": "file",
+      "sha256": "f3d2db74e12dce27c94844fb788a8e26670014cc576172fa595eff8101caab61",
+      "size_bytes": 778367
+    },
+    {
+      "path": "valid_labeled_studies.csv",
+      "kind": "file",
+      "sha256": "755643beb63dd1b3044c7558b639dd7f6d8dd938f2ca7b75949a5c336a35bd64",
+      "size_bytes": 69469
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+results/
+test_outputs/
+Abnormal score histogram/outputs/
+Anomaly Localization Heatmaps/outputs/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+data/
+datasets/

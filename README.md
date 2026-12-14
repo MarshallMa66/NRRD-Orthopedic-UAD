@@ -1,83 +1,113 @@
-# NRRD: Normality-Regularized Reverse Distillation for Orthopedic Radiograph Anomaly Detection
+# NRRD: Normality-Regularized Reverse Distillation for Orthopedic Radiographs
 
-Official repository for:
-
-**Unsupervised Anomaly Detection in Orthopedic Radiographs via Normality-Regularized Reverse Distillation**
-
-NRRD is a normal-only unsupervised anomaly detection framework designed for orthopedic radiographs. 
-It aims to accommodate legitimate anatomical and radiographic variations in normal X-rays while preserving sensitivity to heterogeneous abnormalities.
+Official implementation of **Unsupervised Anomaly Detection in Orthopedic Radiographs via Normality-Regularized Reverse Distillation** (Liang Ma, Boyang Liu, Shaoyu Zhi, Jiacheng Wei, Guang Yang, Haipeng Zhang, Lei Liu, Xiaofeng Wang).
 
 <p align="center">
   <img src="assets/NRRD_framework.png" width="95%">
 </p>
 
-## Overview
+NRRD is a normal-only unsupervised anomaly detection framework for orthopedic radiographs combining:
+- **Soft-NRRS** ($\gamma = 0.45$): intensity/contrast calibration toward normal-training-split reference statistics.
+- **SNB** ($\beta = 0.01$): stochastic normality bottleneck regularized toward a standard Gaussian prior.
+- **PGLD** ($\lambda_d = 0.50$, $K = 16$, $m = 0.99$, $\rho \sim \mathcal{U}(1.5, 2.5)$): training-only prototype-guided latent deviation against clean Teacher targets (inference uses $z = \mu$).
 
-Unsupervised anomaly detection in orthopedic radiographs is challenging because normal images can exhibit substantial variations in anatomy, projection, positioning, intensity, and contrast, while pathological findings may appear as subtle local deviations.
+## Project Layout
 
-To address these challenges, we propose **NRRD (Normality-Regularized Reverse Distillation)**, which progressively regularizes normality at three complementary levels:
+```text
+.
+├── run.py                                  # CLI: prepare, check, nrrs_calibrate, train, test
+├── model.py / resnet.py / de_resnet.py     # Teacher, Student (SNB + PGLD), and CosineLoss (fun.py)
+├── configs/                                # grazpedwri_ra.json, mura_wrist_uad.json, mura_all_uad.json
+├── splits/orthopedic/                      # Fixed patient/study-disjoint split manifests
+├── orthopedic/                             # Manifest builder, transforms, datasets, metrics, runner
+├── evaluation/                             # GRAZ localization evaluation & dataset audit tools
+├── Abnormal score histogram/               # Score distribution plotting script & tests
+├── Anomaly Localization Heatmaps/          # Qualitative heatmap & PNG panel export scripts & tests
+├── tests/                                  # Unit tests and real-data smoke test
+└── run_all_experiments.sh                  # Parameterized calibration + training script
+```
 
-- **Soft-NRRS (Soft Normal-Reference Radiographic Standardization)**  
-  Reduces non-pathological radiographic appearance variations before feature extraction.
+## Setup & Datasets
 
-- **SNB (Stochastic Normality Bottleneck)**  
-  Models legitimate normal feature variability using stochastic latent representations instead of a deterministic bottleneck.
+1. Install PyTorch for your CUDA version, then install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   For offline environments, place `wide_resnet50_2-95faca4d.pth` in `$TORCH_HOME/hub/checkpoints/`.
 
-- **PGLD (Prototype-Guided Latent Deviation)**  
-  Constructs controlled local deviations around representative normal latent patterns during training to impose additional constraints on the Student.
+2. Download **GRAZPEDWRI-DX** (<https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193>) and **MURA v1.1** (<https://aimi.stanford.edu/datasets/mura-msk-xrays>):
+   - `<GRAZ_ROOT>` contains `dataset.csv`, `images_part1/`–`images_part4/`, and `folder_structure/pascalvoc/*.xml`.
+   - `<MURA_ROOT>` contains `train/`, `valid/`, and the four official MURA CSV files.
 
-These mechanisms are integrated into a unified Teacher–Student reverse-distillation framework. Only normal radiographs are required during training, while inference remains deterministic.
+3. Validate local paths against the included manifests (optional):
+   ```bash
+   python run.py --phase check --config configs/grazpedwri_ra.json --data_root <GRAZ_ROOT>
+   ```
 
-## Highlights
+## Quick Start
 
-- Normal-only unsupervised anomaly detection for orthopedic radiographs.
-- Progressive normality regularization from image appearance to latent representation and normal-feature neighborhoods.
-- Evaluation across both single-anatomy and heterogeneous multi-anatomy settings.
-- Image-level and study-level anomaly detection on orthopedic X-rays.
-- Extensive evaluation including component ablation, hyperparameter sensitivity, random-seed stability, anomaly-score distributions, and anomaly localization.
+Training accesses only normal training images and saves final weights to `checkpoint_epoch.pth` (`last_epoch` protocol), then evaluates once post-training. Example on `grazpedwri_ra` (swap config and `--data_root` for `mura_wrist_uad` or `mura_all_uad`):
 
-## Orthopedic UAD Experimental Protocol
+```bash
+# 1. Calibrate Soft-NRRS reference statistics
+python run.py --phase nrrs_calibrate --config configs/grazpedwri_ra.json \
+  --data_root <GRAZ_ROOT> --nrrs_stats results/grazpedwri_ra/nrrs_stats.pt \
+  --output_dir results/grazpedwri_ra/nrrs_calibration
 
-We organize two public orthopedic radiograph datasets into three complementary normal-only anomaly detection settings:
+# 2. Train NRRD
+python run.py --phase train --config configs/grazpedwri_ra.json \
+  --data_root <GRAZ_ROOT> --nrrs_stats results/grazpedwri_ra/nrrs_stats.pt \
+  --output_dir results/grazpedwri_ra/seed_42
 
-| Setting | Training | Evaluation | Focus |
-| --- | --- | --- | --- |
-| **GRAZPEDWRI-DX** | Normal images only | Normal + abnormal images | Pediatric wrist anomaly detection with pathology-stratified evaluation |
-| **MURA-Wrist** | Normal wrist studies only | Normal + abnormal wrist studies | Same-anatomy evaluation across a different clinical data source |
-| **MURA-All** | Normal studies from seven anatomical regions | Normal + abnormal studies | Unified anomaly detection across heterogeneous orthopedic anatomy |
+# 3. Standalone evaluation
+python run.py --eval_only --config configs/grazpedwri_ra.json \
+  --data_root <GRAZ_ROOT> --checkpoint results/grazpedwri_ra/seed_42/checkpoint_epoch.pth \
+  --nrrs_stats results/grazpedwri_ra/nrrs_stats.pt --output_dir results/grazpedwri_ra/seed_42_eval
+```
 
-These settings provide complementary evaluation from fine-grained wrist abnormalities to unified anomaly detection across seven upper-extremity regions.
+Or run calibration + training across all three settings via:
+```bash
+bash run_all_experiments.sh all <GRAZ_ROOT> <MURA_ROOT>
+```
 
-## Method Overview
+## PGLD Ablations
 
-NRRD follows a reverse-distillation architecture with a frozen pretrained Teacher and a reverse Student.
+Pass `--pgld_mode` (`prototype` default, `mmrp`, `clar`, or `none`) to `run.py --phase train`:
+```bash
+python run.py --phase train --config configs/grazpedwri_ra.json \
+  --data_root <GRAZ_ROOT> --nrrs_stats results/grazpedwri_ra/nrrs_stats.pt \
+  --pgld_mode mmrp --output_dir results/grazpedwri_ra/seed_42_mmrp
+```
 
-During training:
+## Localization, Audit & Visualization
 
-1. Soft-NRRS calibrates the input radiograph using statistics estimated exclusively from normal training data.
-2. Multi-scale Teacher features are aligned and fused.
-3. SNB models the fused normal representation as a stochastic latent distribution.
-4. The Student reconstructs normal Teacher features from the latent representation.
-5. PGLD introduces local prototype-guided latent deviations as an additional training constraint.
+- **GRAZ localization & projection-stratified evaluation** (`PG-Acc`, `Box-Pixel AP`):
+  ```bash
+  python evaluation/evaluate_graz_localization.py --data-root <GRAZ_ROOT> \
+    --checkpoint results/grazpedwri_ra/seed_42/checkpoint_epoch.pth \
+    --nrrs-stats results/grazpedwri_ra/nrrs_stats.pt --output-dir results/grazpedwri_ra/localization
+  ```
+- **GRAZ labeling & subgroup integrity audit**:
+  ```bash
+  python evaluation/audit_graz_dataset.py --data-root <GRAZ_ROOT> --output-dir results/grazpedwri_ra/dataset_audit
+  ```
+- **Anomaly score histogram** (use `study_scores.csv` for MURA):
+  ```bash
+  python "Abnormal score histogram/plot_abnormal_score_histogram.py" \
+    --scores-csv results/grazpedwri_ra/seed_42/image_scores.csv --output-dir visualizations/graz_histogram
+  ```
+- **GRAZ localization heatmaps & standalone PNG panels**:
+  ```bash
+  python -B "Anomaly Localization Heatmaps/plot_graz_heatmaps.py" --data-root <GRAZ_ROOT> --run-dir results/grazpedwri_ra/seed_42 --split test
+  python -B "Anomaly Localization Heatmaps/export_independent_figures.py" --run-dir <HEATMAP_OUTPUT_DIR>
+  ```
 
-During inference, stochastic sampling and PGLD are disabled. Anomaly scores are obtained from multi-scale Teacher–Student feature discrepancies.
+## Tests & Notices
 
-## Code Availability
+```bash
+python -B -m unittest discover -s tests -p "test_*.py"
+python -B -m unittest discover -s "Abnormal score histogram" -p "test_*.py"
+python -B -m unittest discover -s "Anomaly Localization Heatmaps" -p "test_*.py"
+```
 
-**The source code and complete implementation will be released upon acceptance of the manuscript.**
-
-This repository is currently maintained as the official project page for NRRD. 
-The released version will include the training and evaluation code, dataset preparation protocols, configuration files, and instructions required to reproduce the reported experiments.
-
-## Citation
-
-Citation information will be updated after publication.
-
-<!--
-@article{NRRD,
-  title={Unsupervised Anomaly Detection in Orthopedic Radiographs via Normality-Regularized Reverse Distillation},
-  author={...},
-  journal={...},
-  year={...}
-}
--->
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dataset citations and dependency notices.

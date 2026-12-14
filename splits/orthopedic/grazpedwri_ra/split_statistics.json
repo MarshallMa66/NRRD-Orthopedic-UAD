@@ -1,0 +1,270 @@
+{
+  "train": {
+    "normal": {
+      "patients": 2010,
+      "studies": 2302,
+      "images": 4239
+    },
+    "abnormal": {
+      "patients": 0,
+      "studies": 0,
+      "images": 0
+    }
+  },
+  "test": {
+    "normal": {
+      "patients": 503,
+      "studies": 578,
+      "images": 1070
+    },
+    "abnormal": {
+      "patients": 740,
+      "studies": 1522,
+      "images": 2852
+    }
+  },
+  "by_body_part": {
+    "XR_WRIST": {
+      "train": {
+        "normal": {
+          "patients": 2010,
+          "studies": 2302,
+          "images": 4239
+        },
+        "abnormal": {
+          "patients": 0,
+          "studies": 0,
+          "images": 0
+        },
+        "total_images": 4239
+      },
+      "test": {
+        "normal": {
+          "patients": 503,
+          "studies": 578,
+          "images": 1070
+        },
+        "abnormal": {
+          "patients": 740,
+          "studies": 1522,
+          "images": 2852
+        },
+        "total_images": 3922
+      }
+    }
+  },
+  "by_pathology_type": {
+    "ao_classification_present": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 2791,
+        "patients": 712
+      }
+    },
+    "boneanomaly": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 30,
+        "patients": 12
+      }
+    },
+    "bonelesion": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 8,
+        "patients": 4
+      }
+    },
+    "cast": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 1102,
+        "patients": 289
+      }
+    },
+    "foreignbody": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 2,
+        "patients": 1
+      }
+    },
+    "fracture": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 2659,
+        "patients": 718
+      }
+    },
+    "fracture_csv": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 2659,
+        "patients": 718
+      }
+    },
+    "metal": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 99,
+        "patients": 22
+      }
+    },
+    "metal_csv": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 99,
+        "patients": 22
+      }
+    },
+    "osteopenia": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 450,
+        "patients": 203
+      }
+    },
+    "periostealreaction": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 437,
+        "patients": 221
+      }
+    },
+    "pronatorsign": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 114,
+        "patients": 110
+      }
+    },
+    "softtissue": {
+      "train": {
+        "images": 0,
+        "patients": 0
+      },
+      "test": {
+        "images": 73,
+        "patients": 69
+      }
+    }
+  },
+  "views_per_study": {
+    "train": {
+      "study_count": 2302,
+      "frequency": {
+        "1": 407,
+        "2": 1872,
+        "3": 4,
+        "4": 19
+      },
+      "min": 1,
+      "max": 4,
+      "mean": 1.8414422241529105,
+      "median": 2.0
+    },
+    "test": {
+      "study_count": 2077,
+      "frequency": {
+        "1": 256,
+        "2": 1807,
+        "3": 4,
+        "4": 10
+      },
+      "min": 1,
+      "max": 4,
+      "mean": 1.8883004333172846,
+      "median": 2
+    }
+  },
+  "excluded": {
+    "diagnosis_uncertain": 537,
+    "train_patient_abnormal_images_omitted": 11629
+  },
+  "missing_files": 0,
+  "duplicate_paths": 0,
+  "patient_overlap": 0,
+  "study_overlap": 0,
+  "image_id_overlap": 0,
+  "train_abnormal": 0,
+  "conflicting_raw_signals": {
+    "bbox_pathology_without_csv_definite_signal": 230,
+    "csv_definite_signal_without_pathology_bbox": 765
+  },
+  "source_pool": {
+    "csv_rows": 20327,
+    "patients": 6091,
+    "studies": 10699,
+    "eligible_images": 19790,
+    "eligible_patients": 5876
+  },
+  "patient_strata": {
+    "normal_only": {
+      "total": 2180,
+      "train": 1744,
+      "test": 436
+    },
+    "abnormal_only": {
+      "total": 3363,
+      "train": 2690,
+      "test": 673
+    },
+    "mixed": {
+      "total": 333,
+      "train": 266,
+      "test": 67
+    }
+  },
+  "source_files": [
+    {
+      "path": "dataset.csv",
+      "kind": "file",
+      "sha256": "55a53cbe9673e5f29ef0f2f6074ae791f1c27a3b48efadcd0b771225ff6379e8",
+      "size_bytes": 1850724
+    },
+    {
+      "path": "folder_structure/pascalvoc",
+      "kind": "directory_aggregate",
+      "pattern": "*.xml",
+      "sha256": "4c2b162ffb75b589d2deba27ab43d071fb18a3061f922b19c9ba437387ed4f04",
+      "file_count": 20327,
+      "size_bytes": 21546133
+    }
+  ]
+}
