@@ -9,7 +9,7 @@ Official implementation of **Unsupervised Anomaly Detection in Orthopedic Radiog
 NRRD is a normal-only unsupervised anomaly detection framework for orthopedic radiographs combining:
 - **Soft-NRRS** ($\gamma = 0.45$): intensity/contrast calibration toward normal-training-split reference statistics.
 - **SNB** ($\beta = 0.01$): stochastic normality bottleneck regularized toward a standard Gaussian prior.
-- **PGLD** ($\lambda_d = 0.50$, $K = 16$, $m = 0.99$, $\rho \sim \mathcal{U}(1.5, 2.5)$): training-only prototype-guided latent deviation against clean Teacher targets (inference uses $z = \mu$).
+- **PGLD** ($\lambda_d = 0.50$, $K = 16$, $m = 0.99$, $\rho \sim \mathrm{Uniform}(1.5, 2.5)$): training-only prototype-guided latent deviation against clean Teacher targets (inference uses $z = \mu$).
 
 ## Project Layout
 
